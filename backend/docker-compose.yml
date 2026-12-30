@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dealradar-db
+    environment:
+      POSTGRES_DB: dealradar
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - dealradar_pgdata:/var/lib/postgresql/data
+
+volumes:
+  dealradar_pgdata:
+  
