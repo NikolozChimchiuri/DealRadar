@@ -17,6 +17,7 @@ function RegisterContent() {
   const [loading, setLoading] = useState(false);
 
   const planLabel = plan ? plan.toUpperCase() : "";
+  const planPrice = plan === "business" || plan === "ultra" ? "79 ₾" : "25 ₾";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,12 +54,8 @@ function RegisterContent() {
         return;
       }
 
-      if (data.token) {
-        localStorage.setItem("token", data.token);
-      } else {
-        localStorage.setItem("token", "registered-user-session");
-      }
-
+      const token = data.token || data.accessToken || "registered-user-session";
+      localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify({ name: fullName, email }));
 
       if (plan) {
@@ -66,7 +63,7 @@ function RegisterContent() {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${data.token || localStorage.getItem("token") || ""}`,
+            Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({ plan }),
         });
@@ -79,7 +76,10 @@ function RegisterContent() {
             return;
           }
         }
-        router.push(`/pricing?plan=${plan}`);
+
+        const amount = plan === "business" || plan === "ultra" ? "79" : "25";
+        const orderId = `DR-${plan.toUpperCase()}-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+        router.push(`/mock-checkout?orderId=${orderId}&plan=${plan}&amount=${amount}`);
       } else {
         router.push("/dashboard");
       }
@@ -114,18 +114,18 @@ function RegisterContent() {
             </Link>
 
             {planLabel && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-medium mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-medium mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                არჩეული პლანი: {planLabel}
+                არჩეული პლანი: {planLabel} · {planPrice} / თვე
               </div>
             )}
 
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug mb-3">
-              შექმენი ანგარიში და დაზოგე ყოველ შენაძენზე
+              შექმენი ანგარიში და დაიწყე დაზოგვა
             </h1>
             <p className="text-sm text-zinc-400 leading-relaxed mb-7">
               {planLabel
-                ? `პლანის (${planLabel}) შესაძენად გაიარე სწრაფი რეგისტრაცია — ამის შემდეგ პირდაპირ გადახდის გვერდზე გადახვალ.`
+                ? `პლანის (${planLabel}) შესაძენად ჯერ გაიარე სწრაფი რეგისტრაცია — ამის შემდეგ პირდაპირ საქართველოს ბანკის გადახდის გვერდზე გადახვალ.`
                 : "აკონტროლე ფასების ისტორია, აღმოაჩინე ყალბი ფასდაკლებები და მიიღე მყისიერი შეტყობინებები."}
             </p>
 
@@ -134,13 +134,13 @@ function RegisterContent() {
                 <svg className="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
-                <span>რეალურ დროში ფასების მონიტორინგი</span>
+                <span>ფასების მონიტორინგი რეალურ დროში</span>
               </div>
               <div className="flex items-center gap-2.5 text-sm text-zinc-300">
                 <svg className="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
-                <span>ყალბი ფასდაკლებების ავტომატური ამოცნობა</span>
+                <span>ყალბი ფასდაკლებების ამოცნობა</span>
               </div>
               <div className="flex items-center gap-2.5 text-sm text-zinc-300">
                 <svg className="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 20 20" fill="currentColor">
@@ -235,7 +235,7 @@ function RegisterContent() {
                   მიმდინარეობს რეგისტრაცია...
                 </>
               ) : planLabel ? (
-                `რეგისტრაცია და ${planLabel} გადახდა`
+                `რეგისტრაცია და ${planLabel} გადახდა (${planPrice})`
               ) : (
                 "ანგარიშის შექმნა"
               )}
