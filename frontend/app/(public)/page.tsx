@@ -61,7 +61,7 @@ export default function HomePage() {
             <Link href="/pricing" className="hover:text-[#EAECE8] transition">
               {t.pricing}
             </Link>
-            <Link href="/dashboard" className="hover:text-[#EAECE8] transition">
+            <Link href="/register" className="hover:text-[#EAECE8] transition">
               {t.ctaSecondary}
             </Link>
           </nav>
@@ -116,7 +116,7 @@ export default function HomePage() {
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/dashboard"
+              href="/register"
               className="inline-flex items-center gap-2 rounded-xl border border-[#2D322D] bg-[#1E211E] px-6 py-3 text-sm font-medium text-[#EAECE8] hover:border-[#424942] transition"
             >
               <span>{t.ctaSecondary}</span>
