@@ -1,18 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --bg-base: #070a0d;
-  --bg-surface: #0d1117;
-  --bg-elevated: #141a23;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --accent-emerald: #f59e0b;
-  --accent-emerald-glow: rgba(245, 158, 11, 0.16);
+/* DealRadar Unified Matte Palette: Warm Graphite + Calm Sage */
+html,
+body,
+main {
+  background-color: #161816 !important;
+  color: #EAECE8 !important;
 }
 
-html,
-body {
-  background-color: var(--bg-base);
-  color: #f1f5f9;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  -webkit-font-smoothing: antialiased;
+aside,
+header,
+nav {
+  background-color: #161816 !important;
+  border-color: #2D322D !important;
+}
+
+/* Wide layout across all pages */
+.max-w-5xl,
+.max-w-6xl,
+.max-w-7xl {
+  max-width: 1520px !important;
+  width: 100% !important;
+}
+
+/* Unified Sage accent across Home, Hubs, and Dashboard */
+[class*="bg-amber-"],
+[class*="bg-yellow-"],
+[class*="bg-orange-"],
+[class*="bg-[#4F7CAC]"],
+[class*="bg-[#2F9E8F]"],
+[class*="bg-[#6E85B7]"],
+[class*="bg-[#C29B6B]"],
+[class*="bg-indigo-500"],
+[class*="bg-emerald-500"] {
+  background-color: #7C9A82 !important;
+  color: #161816 !important;
+}
+
+[class*="bg-amber-"][class*="/10"],
+[class*="bg-amber-"][class*="/15"],
+[class*="bg-amber-"][class*="/20"],
+[class*="bg-yellow-"][class*="/10"],
+[class*="bg-orange-"][class*="/10"] {
+  background-color: rgba(124, 154, 130, 0.14) !important;
+  color: #EAECE8 !important;
+}
+
+[class*="text-amber-"],
+[class*="text-yellow-"],
+[class*="text-orange-"],
+[class*="text-[#4F7CAC]"],
+[class*="text-[#56B4A7]"],
+[class*="text-[#8CA1CE]"],
+[class*="text-[#C29B6B]"],
+[class*="text-indigo-300"],
+[class*="text-emerald-400"] {
+  color: #9AB59F !important;
+}
+
+[class*="border-amber-"],
+[class*="border-yellow-"],
+[class*="border-orange-"],
+[class*="border-[#4F7CAC]"],
+[class*="border-[#2F9E8F]"],
+[class*="border-[#6E85B7]"],
+[class*="border-[#C29B6B]"] {
+  border-color: #7C9A82 !important;
+}
+
+/* Unified card & surface colors */
+[class*="bg-[#0a"],
+[class*="bg-[#0b"],
+[class*="bg-[#0c"],
+[class*="bg-[#0d"],
+[class*="bg-[#0e"],
+[class*="bg-[#0f"],
+[class*="bg-[#111317]"],
+[class*="bg-[#121212]"],
+[class*="bg-black"],
+[class*="bg-neutral-950"],
+[class*="bg-gray-950"],
+[class*="bg-zinc-950"],
+[class*="bg-slate-950"] {
+  background-color: #161816 !important;
+}
+
+[class*="bg-[#111"],
+[class*="bg-[#131"],
+[class*="bg-[#14161B]"],
+[class*="bg-[#161B22]"],
+[class*="bg-[#181B21]"],
+[class*="bg-[#1B1B1D]"],
+[class*="bg-neutral-900"],
+[class*="bg-gray-900"],
+[class*="bg-zinc-900"],
+[class*="bg-slate-900"] {
+  background-color: #1E211E !important;
+}
+
+[class*="border-neutral-800"],
+[class*="border-gray-800"],
+[class*="border-zinc-800"],
+[class*="border-slate-800"],
+[class*="border-[#22252D]"],
+[class*="border-[#272B35]"],
+[class*="border-[#28303D]"],
+[class*="border-[#2C2C30]"],
+[class*="border-white/10"],
+[class*="border-white/5"] {
+  border-color: #2D322D !important;
 }

@@ -1,0 +1,9 @@
+{
+  "name": "DealRadar",
+  "short_name": "DealRadar",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#10b981",
+  "description": "Smart price tracking, analytics, and deal ecosystem."
+}

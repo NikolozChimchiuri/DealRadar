@@ -1,0 +1,79 @@
+CREATE TABLE IF NOT EXISTS shopping_plans (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT,
+    name VARCHAR(160) NOT NULL,
+    budget NUMERIC(12,2) NOT NULL DEFAULT 0,
+    priority VARCHAR(32) NOT NULL DEFAULT 'MEDIUM',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS shopping_plan_items (
+    id BIGSERIAL PRIMARY KEY,
+    plan_id BIGINT NOT NULL REFERENCES shopping_plans(id) ON DELETE CASCADE,
+    product_name VARCHAR(200) NOT NULL,
+    estimated_price NUMERIC(12,2) NOT NULL DEFAULT 0,
+    purchased BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE TABLE IF NOT EXISTS price_targets (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT,
+    product_name VARCHAR(200) NOT NULL,
+    store_name VARCHAR(120),
+    target_price NUMERIC(12,2) NOT NULL,
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS saved_filters (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT,
+    name VARCHAR(120) NOT NULL,
+    query_json TEXT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS saved_searches (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT,
+    keyword VARCHAR(200) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS favorite_items (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT,
+    item_type VARCHAR(40) NOT NULL,
+    item_ref VARCHAR(160) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS recently_viewed_products (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT,
+    product_ref VARCHAR(160) NOT NULL,
+    viewed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS personal_notes (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT,
+    title VARCHAR(180) NOT NULL,
+    content TEXT NOT NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS user_reminders (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT,
+    title VARCHAR(200) NOT NULL,
+    due_at TIMESTAMP,
+    completed BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE TABLE IF NOT EXISTS platform_announcements (
+    id BIGSERIAL PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    body TEXT NOT NULL,
+    published_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
