@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { ArrowUpRight, Globe, Search, ShieldCheck, TrendingDown, Layers } from "lucide-react";
 import { EXPANSION_ROUTES } from "@/constants/expansion-routes";
 
@@ -43,9 +44,7 @@ export default function HomePage() {
       <header className="sticky top-0 z-30 border-b border-[#2D322D] bg-[#161816]">
         <div className="mx-auto flex max-w-[1520px] items-center justify-between px-6 py-4 lg:px-10">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7C9A82] font-bold text-[#161816]">
-              D
-            </div>
+            <BrandLogo size={32} />
             <span className="text-base font-semibold tracking-tight text-[#EAECE8]">DealRadar</span>
           </Link>
 

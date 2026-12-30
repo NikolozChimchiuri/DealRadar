@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { usePathname } from "next/navigation";
 import { ChevronRight, ArrowRight, Globe } from "lucide-react";
 import { EXPANSION_ROUTES } from "@/constants/expansion-routes";
@@ -56,9 +57,7 @@ export function HubPageShell({
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           <div className="flex items-center gap-2.5 min-w-0">
             <Link href="/" className="flex items-center gap-2 shrink-0">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#4F7CAC] font-bold text-white">
-                D
-              </div>
+              <BrandLogo size={32} />
               <span className="font-semibold text-[#E6E9EF]">DealRadar</span>
             </Link>
             <ChevronRight className="h-4 w-4 text-[#6B7280]" />
