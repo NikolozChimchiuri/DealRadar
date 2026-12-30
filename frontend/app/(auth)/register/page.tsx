@@ -9,6 +9,7 @@ function RegisterContent() {
   const searchParams = useSearchParams();
   const plan = (searchParams.get("plan") || "").toLowerCase();
 
+  const [lang, setLang] = useState<"en" | "ka">("en");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -16,20 +17,63 @@ function RegisterContent() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const isKa = lang === "ka";
   const planLabel = plan ? plan.toUpperCase() : "";
   const planPrice = plan === "business" || plan === "ultra" ? "79 ₾" : "25 ₾";
+
+  const t = {
+    tagline: isKa ? "ჭკვიანი ფასების მონიტორინგი" : "Smart Price Tracking",
+    selectedPlan: isKa
+      ? `არჩეული პლანი: ${planLabel} · ${planPrice} / თვე`
+      : `Selected plan: ${planLabel} · ${planPrice} / month`,
+    heroTitle: isKa
+      ? "შექმენი ანგარიში და დაიწყე დაზოგვა"
+      : "Create your account and start saving",
+    heroDesc: planLabel
+      ? isKa
+        ? `პლანის (${planLabel}) შესაძენად ჯერ გაიარე სწრაფი რეგისტრაცია — ამის შემდეგ პირდაპირ საქართველოს ბანკის გადახდის გვერდზე გადახვალ.`
+        : `Complete a quick registration to purchase the ${planLabel} plan. You will be redirected straight to Bank of Georgia checkout.`
+      : isKa
+        ? "აკონტროლე ფასების ისტორია, აღმოაჩინე ყალბი ფასდაკლებები და მიიღე მყისიერი შეტყობინებები."
+        : "Track price history, detect fake discounts, and receive instant price drop alerts.",
+    f1: isKa ? "ფასების მონიტორინგი რეალურ დროში" : "Real-time price monitoring",
+    f2: isKa ? "ყალბი ფასდაკლებების ამოცნობა" : "Automatic fake discount detection",
+    f3: isKa ? "უსაფრთხო გადახდა საქართველოს ბანკით" : "Secure payments with Bank of Georgia",
+    secure: isKa ? "დაცული რეგისტრაცია" : "Protected registration",
+    formTitle: isKa ? "რეგისტრაცია" : "Sign up",
+    formSub: isKa ? "შეავსე მონაცემები სულ რაღაც 30 წამში" : "Create your account in under 30 seconds",
+    nameLabel: isKa ? "სახელი და გვარი" : "Full name",
+    namePh: isKa ? "თქვენი სახელი" : "Your full name",
+    emailLabel: isKa ? "ელ-ფოსტა" : "Email address",
+    passLabel: isKa ? "პაროლი" : "Password",
+    confirmLabel: isKa ? "გაიმეორე პაროლი" : "Confirm password",
+    errShort: isKa ? "პაროლი უნდა შედგებოდეს მინიმუმ 6 სიმბოლოსგან" : "Password must be at least 6 characters",
+    errMatch: isKa ? "პაროლები არ ემთხვევა" : "Passwords do not match",
+    errFail: isKa ? "რეგისტრაცია ვერ მოხერხდა, სცადეთ თავიდან" : "Registration failed, please try again",
+    submitting: isKa ? "მიმდინარეობს რეგისტრაცია..." : "Creating account...",
+    submitBtn: planLabel
+      ? isKa
+        ? `რეგისტრაცია და ${planLabel} გადახდა (${planPrice})`
+        : `Sign up & pay ${planLabel} (${planPrice})`
+      : isKa
+        ? "ანგარიშის შექმნა"
+        : "Create account",
+    hasAccount: isKa ? "უკვე გაქვს ანგარიში?" : "Already have an account?",
+    login: isKa ? "შესვლა" : "Sign in",
+    loading: isKa ? "იტვირთება..." : "Loading...",
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
     if (password.length < 6) {
-      setError("პაროლი უნდა შედგებოდეს მინიმუმ 6 სიმბოლოსგან");
+      setError(t.errShort);
       return;
     }
 
     if (password !== confirmPassword) {
-      setError("პაროლები არ ემთხვევა");
+      setError(t.errMatch);
       return;
     }
 
@@ -49,7 +93,7 @@ function RegisterContent() {
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        setError(data.message || "რეგისტრაცია ვერ მოხერხდა, სცადეთ თავიდან");
+        setError(data.message || t.errFail);
         setLoading(false);
         return;
       }
@@ -109,24 +153,22 @@ function RegisterContent() {
               </div>
               <div>
                 <p className="font-bold tracking-tight text-white leading-none">DealRadar</p>
-                <p className="text-[11px] text-zinc-400 mt-1">Smart Price Tracking</p>
+                <p className="text-[11px] text-zinc-400 mt-1">{t.tagline}</p>
               </div>
             </Link>
 
             {planLabel && (
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-medium mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                არჩეული პლანი: {planLabel} · {planPrice} / თვე
+                {t.selectedPlan}
               </div>
             )}
 
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug mb-3">
-              შექმენი ანგარიში და დაიწყე დაზოგვა
+              {t.heroTitle}
             </h1>
             <p className="text-sm text-zinc-400 leading-relaxed mb-7">
-              {planLabel
-                ? `პლანის (${planLabel}) შესაძენად ჯერ გაიარე სწრაფი რეგისტრაცია — ამის შემდეგ პირდაპირ საქართველოს ბანკის გადახდის გვერდზე გადახვალ.`
-                : "აკონტროლე ფასების ისტორია, აღმოაჩინე ყალბი ფასდაკლებები და მიიღე მყისიერი შეტყობინებები."}
+              {t.heroDesc}
             </p>
 
             <div className="space-y-3 pt-5 border-t border-zinc-800/70">
@@ -134,19 +176,19 @@ function RegisterContent() {
                 <svg className="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
-                <span>ფასების მონიტორინგი რეალურ დროში</span>
+                <span>{t.f1}</span>
               </div>
               <div className="flex items-center gap-2.5 text-sm text-zinc-300">
                 <svg className="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
-                <span>ყალბი ფასდაკლებების ამოცნობა</span>
+                <span>{t.f2}</span>
               </div>
               <div className="flex items-center gap-2.5 text-sm text-zinc-300">
                 <svg className="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
-                <span>უსაფრთხო გადახდა საქართველოს ბანკით</span>
+                <span>{t.f3}</span>
               </div>
             </div>
           </div>
@@ -156,16 +198,38 @@ function RegisterContent() {
               <svg className="w-3.5 h-3.5 text-emerald-500" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
               </svg>
-              <span>დაცული რეგისტრაცია</span>
+              <span>{t.secure}</span>
             </div>
             <span>DealRadar 2026</span>
           </div>
         </div>
 
         <div className="lg:col-span-7 p-7 sm:p-8 flex flex-col justify-center">
-          <div className="mb-6">
-            <h2 className="text-xl font-bold text-white">რეგისტრაცია</h2>
-            <p className="text-xs text-zinc-400 mt-1">შეავსე მონაცემები სულ რაღაც 30 წამში</p>
+          <div className="flex items-start justify-between mb-6 gap-4">
+            <div>
+              <h2 className="text-xl font-bold text-white">{t.formTitle}</h2>
+              <p className="text-xs text-zinc-400 mt-1">{t.formSub}</p>
+            </div>
+            <div className="inline-flex items-center bg-zinc-900 border border-zinc-800 rounded-lg p-0.5 text-xs shrink-0">
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                className={`px-2.5 py-1 rounded-md font-medium transition cursor-pointer ${
+                  lang === "en" ? "bg-amber-500 text-black" : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("ka")}
+                className={`px-2.5 py-1 rounded-md font-medium transition cursor-pointer ${
+                  lang === "ka" ? "bg-amber-500 text-black" : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                KA
+              </button>
+            </div>
           </div>
 
           {error && (
@@ -176,19 +240,19 @@ function RegisterContent() {
 
           <form onSubmit={handleSubmit} autoComplete="off" className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-zinc-400 mb-1.5">სახელი და გვარი</label>
+              <label className="block text-xs font-medium text-zinc-400 mb-1.5">{t.nameLabel}</label>
               <input
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 required
-                placeholder="თქვენი სახელი"
+                placeholder={t.namePh}
                 className="w-full bg-zinc-900 border border-zinc-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 transition"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-zinc-400 mb-1.5">ელ-ფოსტა</label>
+              <label className="block text-xs font-medium text-zinc-400 mb-1.5">{t.emailLabel}</label>
               <input
                 type="email"
                 value={email}
@@ -201,7 +265,7 @@ function RegisterContent() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-medium text-zinc-400 mb-1.5">პაროლი</label>
+                <label className="block text-xs font-medium text-zinc-400 mb-1.5">{t.passLabel}</label>
                 <input
                   type="password"
                   value={password}
@@ -212,7 +276,7 @@ function RegisterContent() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-zinc-400 mb-1.5">გაიმეორე პაროლი</label>
+                <label className="block text-xs font-medium text-zinc-400 mb-1.5">{t.confirmLabel}</label>
                 <input
                   type="password"
                   value={confirmPassword}
@@ -232,19 +296,17 @@ function RegisterContent() {
               {loading ? (
                 <>
                   <span className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
-                  მიმდინარეობს რეგისტრაცია...
+                  {t.submitting}
                 </>
-              ) : planLabel ? (
-                `რეგისტრაცია და ${planLabel} გადახდა (${planPrice})`
               ) : (
-                "ანგარიშის შექმნა"
+                t.submitBtn
               )}
             </button>
 
             <div className="pt-2 flex items-center justify-between text-xs text-zinc-400">
-              <span>უკვე გაქვს ანგარიში?</span>
+              <span>{t.hasAccount}</span>
               <Link href={plan ? `/login?plan=${plan}` : "/login"} className="text-amber-400 hover:text-amber-300 font-medium transition">
-                შესვლა
+                {t.login}
               </Link>
             </div>
           </form>
@@ -256,7 +318,7 @@ function RegisterContent() {
 
 export default function RegisterPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#070709] flex items-center justify-center text-zinc-400">იტვირთება...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#070709] flex items-center justify-center text-zinc-400">Loading...</div>}>
       <RegisterContent />
     </Suspense>
   );
