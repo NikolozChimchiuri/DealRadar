@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #070a0d;
+  --bg-surface: #0d1117;
+  --bg-elevated: #141a23;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --accent-emerald: #f59e0b;
+  --accent-emerald-glow: rgba(245, 158, 11, 0.16);
+}
+
+html,
+body {
+  background-color: var(--bg-base);
+  color: #f1f5f9;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
