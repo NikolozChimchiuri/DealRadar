@@ -54,11 +54,7 @@ export default function PricingPage() {
 
     setLoadingPlan(planId);
     try {
-      const { checkoutUrl } = await paymentService.createCheckout(
-        planId,
-        isKa ? "ka" : "en",
-        user?.email
-      );
+      const { checkoutUrl } = await paymentService.createCheckout(planId);
       if (checkoutUrl) {
         window.location.href = checkoutUrl;
       }
